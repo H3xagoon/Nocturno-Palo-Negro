@@ -3,10 +3,12 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Attributes\Fillable;
+use Illuminate\Database\Eloquent\Attributes\Hidden;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
 #[Fillable(['activation_code', 'account_status', 'failed_login_attemps'])]
+#[Hidden(['activation_code'])]
 class AccountInfo extends Model
 {
     use HasFactory;
