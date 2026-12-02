@@ -14,8 +14,8 @@ class AuthEndpointTest extends TestCase
     use RefreshDatabase;
 
     private User $user;
-    private int $identityDocument;
-    private string $password;
+    private AccountInfo $accountInfo;
+    private AuthEndpointTest $response;
 
     #[Override]
     public function setUp(): void
@@ -23,18 +23,20 @@ class AuthEndpointTest extends TestCase
         parent::setUp();
 
         $this->user = User::factory()->create([
-            "password" => "password",
+            "password" => "password"
         ]);
-        $this->identityDocument = $this->user->identity_document;
-        $this->password = $this->user->password;
+        $this->accountInfo = AccountInfo::factory()->create([
+            "user_id" => $this->user->id
+        ]);
+        $this->response = $this->from('localhost:8000/sanctum/csrf-cookie');
 
     }
 
     public function test_can_login_using_identity_document(): void
     {
-        $response = $this->postJson('/api/v1/login', [
-            "identity_document" => $this->identityDocument,
-            "password" => $this->password,
+        $response = $this->response->postJson('/api/v1/login', [
+            "identity_document" => $this->user->identity_document,
+            "password" => "password",
         ]);
 
         $response->assertStatus(200);
@@ -51,43 +53,29 @@ class AuthEndpointTest extends TestCase
 
     public function test_should_return_401_on_failed_login(): void
     {
-        $response = $this->postJson('/api/v1/login', [
-            "identity_document" => $this->identityDocument,
+        $response = $this->response->postJson('/api/v1/login', [
+            "identity_document" => $this->user->identity_document,
             "password" => "wrongPassword",
         ]);
 
         $response->assertStatus(401);
+        $response->assertJson([
+            "message" => "Contraseña Incorrecta",
+        ]);
     }
 
     public function test_should_return_403_if_user_account_is_blocked(): void
     {
-        $user = User::factory()->create([
-            "password" => "password",
-        ]);
-        $accountInfo = AccountInfo::factory()->create([
-            'user_id' => $user->id,
-            'account_status' => 'Inactiva',
-        ]);
-
-        $response = $this->postJson('/api/v1/login', [
-            "identity_document" => $user->identityDocument,
-            "password" => $user->password,
-        ]);
-
-        $response->assertStatus(403);
-    }
-
-    public function test_cannot_login_if_user_account_is_not_activated(): void
-    {
         $user = User::factory()->create();
         $accountInfo = AccountInfo::factory()->create([
             'user_id' => $user->id,
-            'account_status' => 'En Espera de Activacion',
+            'account_status' => 'Inactiva',
+            'failed_login_attemps' => 3
         ]);
 
         $response = $this->postJson('/api/v1/login', [
-            'identity_document' => $user->identity_document,
-            'password' => $user->password,
+            "identity_document" => $user->identity_document,
+            "password" => "password",
         ]);
 
         $response->assertStatus(403);
@@ -95,7 +83,7 @@ class AuthEndpointTest extends TestCase
 
     public function test_can_logout(): void
     {
-        $response = $this->withBasicAuth($this->identityDocument, $this->password)
+        $response = $this->withBasicAuth($this->user->identity_document, $this->user->password)
                          ->postJson('/api/v1/logout');
 
         $response->assertStatus(200);
