@@ -25,7 +25,7 @@ class UserFactory extends Factory
     public function definition(): array
     {
         return [
-            'identity_document' => fake()->unique()->randomNumber(1, true),
+            'identity_document' => fake()->unique()->randomNumber(8, true),
             'names' => fake()->name(),
             'last_names' => fake()->lastName(),
             'birth_date' => fake()->date(),
