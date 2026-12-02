@@ -10,9 +10,7 @@ class AuthController extends Controller
 {
     public function login(LoginRequest $request): JsonResponse
     {
-        $validated = $request->validated();
-
-        $service = new AuthService($validated);
+        $service = new AuthService($request->validated(), $request->session());
 
         $response = $service->tryToLogin();
 
