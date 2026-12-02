@@ -10,8 +10,9 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use Laravel\Sanctum\HasApiTokens;
+use App\Models\AccountInfo;
 
-#[Fillable(['names', 'last_names', 'identity_document', 'birthdate', 'phone', 'email', 'password'])]
+#[Fillable(['names', 'last_names', 'identity_document', 'birthdate', 'phone', 'email', 'password', 'creation_date'])]
 #[Hidden(['password', 'remember_token'])]
 class User extends Authenticatable
 {
@@ -28,11 +29,12 @@ class User extends Authenticatable
         return [
             'email_verified_at' => 'datetime',
             'password' => 'hashed',
+            'creation_date' => 'date',
         ];
     }
 
-    protected function accountInfo()
-    {
-        return $this->hasOne(AccountInfo::class);
+    public function accountInfo(){
+        return $this->hasOne(AccountInfo::class, 'user_id');
     }
+
 }
