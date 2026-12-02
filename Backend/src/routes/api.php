@@ -8,6 +8,4 @@ Route::get('/me', function (Request $request) {
     return $request->user();
 })->middleware('auth:sanctum');
 
-Route::middleware('auth:sanctum')->group(function () {
-    Route::post('/v1/login', [AuthController::class, 'login']);
-});
+Route::post('/v1/login', [AuthController::class, 'login']);
