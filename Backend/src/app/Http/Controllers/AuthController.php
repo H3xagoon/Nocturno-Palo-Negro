@@ -8,11 +8,16 @@ use App\Services\AuthService;
 
 class AuthController extends Controller
 {
+    protected AuthService $service;
+
+    public function __construct()
+    {
+        $this->service = new AuthService();
+    }
+
     public function login(LoginRequest $request): JsonResponse
     {
-        $service = new AuthService($request->validated(), $request->session());
-
-        $response = $service->tryToLogin();
+        $response = $this->service->tryToLogin($request->validated());
 
         return response()->json([
             $response,
