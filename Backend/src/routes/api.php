@@ -9,3 +9,7 @@ Route::get('/me', function (Request $request) {
 })->middleware('auth:sanctum');
 
 Route::post('/v1/login', [AuthController::class, 'login']);
+
+Route::prefix('v1')->group(function () {
+    Route::post('logout', [AuthController::class, 'logout']);
+})->middleware('auth:sanctum');
