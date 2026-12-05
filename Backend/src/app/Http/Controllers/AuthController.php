@@ -17,7 +17,9 @@ class AuthController extends Controller
 
     public function login(LoginRequest $request): JsonResponse
     {
-        $response = $this->service->tryToLogin($request->validated());
+        $response = $this->service->authenticate($request->validated());
+
+        $request->session()->regenerate();
 
         return response()->json([
             $response,
