@@ -83,9 +83,11 @@ class AuthEndpointTest extends TestCase
 
     public function test_can_logout(): void
     {
-        $response = $this->withBasicAuth($this->user->identity_document, $this->user->password)
+        $user = User::factory()->create();
+
+        $response = $this->actingAs($user, 'web')
                          ->postJson('/api/v1/logout');
 
-        $response->assertStatus(200);
+        $response->assertNoContent();
     }
 }
