@@ -5,28 +5,17 @@ namespace App\Services;
 use App\Models\User;
 use Illuminate\Support\Facades\Hash;
 use Symfony\Component\HttpKernel\Exception\HttpException;
-use Illuminate\Support\Facades\Auth;
-use Illuminate\Contracts\Session\Session;
 
 class AuthService
 {
-    private int $identityDocument;
-    private string $password;
-    private Session $session;
 
-    public function __construct(array $request, Session $session)
+    public function authenticate(array $credentials)
     {
-        $this->identityDocument = $request['identity_document'];
-        $this->password = $request['password'];
-        $this->session = $session;
-    }
-
-    public function tryToLogin()
-    {
-        $user = User::where('identity_document', $this->identityDocument)->first();
+        $user = $this->retrieveUserByIdentifier($credentials);
+        $password = $credentials['password'];
         $accountInfo = $user->accountInfo;
 
-        if(!Hash::check($this->password, $user->password)){
+        if(!Hash::check($password, $user->password)){
             return $this->wrongPassword($user);
         }
 
@@ -36,10 +25,18 @@ class AuthService
 
         $accountInfo->failed_login_attemps = 0;
 
-        $this->session->regenerate();
-
         return $user;
 
+    }
+
+    public function retrieveUserByIdentifier(array $credentials){
+        $identifier = array_first($credentials);
+
+        $user = match(array_key_first($credentials)){
+            "identity_document" => User::where('identity_document', $identifier)->first(),
+        };
+
+        return $user;
     }
 
     public function wrongPassword(User $user)
@@ -53,15 +50,6 @@ class AuthService
     public function hasLockedAccount()
     {
         throw new HttpException(403, 'Cuenta de Usuario Bloqueada, Comuniquese con el Administrador del Sistema');
-    }
-
-    public function logout()
-    {
-        $this->session->invalidate();
-
-        $this->session->regenerateToken();
-
-        return;
     }
 
 }
