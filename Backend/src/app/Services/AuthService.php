@@ -3,8 +3,11 @@
 namespace App\Services;
 
 use App\Models\User;
+use App\Exceptions\AccountLockedException;
+use Exception;
 use Illuminate\Support\Facades\Hash;
 use Symfony\Component\HttpKernel\Exception\HttpException;
+use Symfony\Component\HttpKernel\Exception\LockedHttpException;
 
 class AuthService
 {
@@ -20,7 +23,7 @@ class AuthService
         }
 
         if ($accountInfo->failed_login_attemps == 3){
-            return $this->hasLockedAccount();
+            return $this->throwLockedAccountException();
         }
 
         $accountInfo->failed_login_attemps = 0;
@@ -47,9 +50,9 @@ class AuthService
         throw new HttpException(401, 'Contraseña Incorrecta');
     }
 
-    public function hasLockedAccount()
+    public function throwLockedAccountException()
     {
-        throw new HttpException(403, 'Cuenta de Usuario Bloqueada, Comuniquese con el Administrador del Sistema');
+        throw new AccountLockedException();
     }
 
 }
