@@ -18,4 +18,14 @@ class AccountInfo extends Model
     protected function user(){
         return $this->belongsTo(User::class);
     }
+
+    public function isActive(): bool
+    {
+        if ($this->account_status === 'Activa'){
+            return true;
+        }
+
+        return false;
+    }
+
 }
