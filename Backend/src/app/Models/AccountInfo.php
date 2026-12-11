@@ -28,4 +28,10 @@ class AccountInfo extends Model
         return false;
     }
 
+    public function addFailedLoginAttempt(): void
+    {
+        $this->failed_login_attemps += 1;
+        return;
+    }
+
 }
