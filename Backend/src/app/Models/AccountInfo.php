@@ -30,6 +30,10 @@ class AccountInfo extends Model
 
     public function addFailedLoginAttempt(): void
     {
+        if ($this->failed_login_attempts >= 3){
+            return;
+        }
+
         $this->failed_login_attempts += 1;
         return;
     }
