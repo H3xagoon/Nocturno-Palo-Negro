@@ -7,7 +7,7 @@ use Throwable;
 
 class InvalidCredentialsException extends Exception
 {
-    public function __construct(string $message = "", int $code = 0, Throwable|null $previous = null)
+    public function __construct(string $message = "Credenciales Invalidas", int $code = 401, Throwable|null $previous = null)
     {
         return parent::__construct($message, $code, $previous);
     }
