@@ -60,7 +60,7 @@ class AuthEndpointTest extends TestCase
 
         $response->assertStatus(401);
         $response->assertJson([
-            "message" => "Contraseña Incorrecta",
+            "message" => "Credenciales Invalidas",
         ]);
     }
 
