@@ -33,13 +33,13 @@ class AccountInfoTest extends TestCase
         $this->assertEquals(true, $isActive);
     }
 
-    public function test_this_can_increment_failed_login_attemps(): void
+    public function test_this_can_increment_failed_login_attempts(): void
     {
-        $this->accountInfo->failed_login_attemps = 2;
+        $this->accountInfo->failed_login_attempts = 2;
 
         $this->accountInfo->addFailedLoginAttempt();
 
-        $this->assertEquals(3, $this->accountInfo->failed_login_attemps);
+        $this->assertEquals(3, $this->accountInfo->failed_login_attempts);
     }
 
 }
