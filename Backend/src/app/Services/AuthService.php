@@ -4,10 +4,9 @@ namespace App\Services;
 
 use App\Models\User;
 use App\Exceptions\AccountLockedException;
-use Exception;
+use App\Exceptions\InvalidCredentialsException;
 use Illuminate\Support\Facades\Hash;
 use Symfony\Component\HttpKernel\Exception\HttpException;
-use Symfony\Component\HttpKernel\Exception\LockedHttpException;
 
 class AuthService
 {
@@ -46,8 +45,7 @@ class AuthService
     {
         $user->accountInfo->failed_login_attemps += 1;
 
-
-        throw new HttpException(401, 'Contraseña Incorrecta');
+        throw new InvalidCredentialsException();
     }
 
     public function throwLockedAccountException()
