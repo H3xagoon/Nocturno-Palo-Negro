@@ -1,6 +1,7 @@
 <?php
 
 use App\Exceptions\AccountLockedException;
+use App\Exceptions\InvalidCredentialsException;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Foundation\Configuration\Middleware;
@@ -26,6 +27,14 @@ return Application::configure(basePath: dirname(__DIR__))
                 return response()->json([
                     'message' => $e->getMessage(),
                 ], 403);
+            }
+        });
+
+        $exceptions->render(function (InvalidCredentialsException $e, Request $request) {
+            if ($request->is('api/*') || $request->expectsJson()){
+                return response()->json([
+                    'message' => $e->getMessage()
+                ], $e->getCode());
             }
         });
     })->create();
