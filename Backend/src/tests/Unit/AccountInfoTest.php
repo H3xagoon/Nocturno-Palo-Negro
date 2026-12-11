@@ -21,7 +21,7 @@ class AccountInfoTest extends TestCase
             "user_id" => 1,
             "activation_code" => null,
             "account_status" => 'Activa',
-            "failed_login_attemps" => 0,
+            "failed_login_attempts" => 0,
         ]);
     }
 
@@ -36,6 +36,15 @@ class AccountInfoTest extends TestCase
     public function test_this_can_increment_failed_login_attempts(): void
     {
         $this->accountInfo->failed_login_attempts = 2;
+
+        $this->accountInfo->addFailedLoginAttempt();
+
+        $this->assertEquals(3, $this->accountInfo->failed_login_attempts);
+    }
+
+    public function test_this_cannot_increment_failed_login_attempts_if_equals_3(): void
+    {
+        $this->accountInfo->failed_login_attempts = 3;
 
         $this->accountInfo->addFailedLoginAttempt();
 
