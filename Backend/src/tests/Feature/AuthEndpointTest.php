@@ -70,7 +70,7 @@ class AuthEndpointTest extends TestCase
         $accountInfo = AccountInfo::factory()->create([
             'user_id' => $user->id,
             'account_status' => 'Inactiva',
-            'failed_login_attemps' => 3
+            'failed_login_attempts' => 3
         ]);
 
         $response = $this->postJson('/api/v1/login', [

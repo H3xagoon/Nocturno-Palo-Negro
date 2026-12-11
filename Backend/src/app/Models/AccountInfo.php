@@ -7,7 +7,7 @@ use Illuminate\Database\Eloquent\Attributes\Hidden;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
-#[Fillable(['activation_code', 'account_status', 'failed_login_attemps'])]
+#[Fillable(['activation_code', 'account_status', 'failed_login_attempts'])]
 #[Hidden(['activation_code'])]
 class AccountInfo extends Model
 {

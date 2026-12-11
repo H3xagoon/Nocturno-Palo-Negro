@@ -20,7 +20,7 @@ class AccountInfoFactory extends Factory
         return [
             'activation_code' => fake()->biasedNumberBetween(100000, 999999),
             'account_status' => 'Activa',
-            'failed_login_attemps' => 0,
+            'failed_login_attempts' => 0,
         ];
     }
 

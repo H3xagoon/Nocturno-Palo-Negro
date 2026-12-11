@@ -21,11 +21,11 @@ class AuthService
             return $this->wrongPassword($user);
         }
 
-        if ($accountInfo->failed_login_attemps == 3){
+        if ($accountInfo->failed_login_attempts == 3){
             return $this->throwLockedAccountException();
         }
 
-        $accountInfo->failed_login_attemps = 0;
+        $accountInfo->failed_login_attempts = 0;
 
         return $user;
 
@@ -43,7 +43,7 @@ class AuthService
 
     public function wrongPassword(User $user)
     {
-        $user->accountInfo->failed_login_attemps += 1;
+        $user->accountInfo->failed_login_attempts += 1;
 
         throw new InvalidCredentialsException();
     }

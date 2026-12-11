@@ -16,7 +16,7 @@ return new class extends Migration
             $table->foreignId('user_id')->references('id')->on('users')->unique();
             $table->string('activation_code')->nullable();
             $table->enum('account_status', ['En Espera de Activacion', 'Activa', 'Inactiva']);
-            $table->integer('failed_login_attemps');
+            $table->integer('failed_login_attempts');
             $table->timestamps();
         });
     }
