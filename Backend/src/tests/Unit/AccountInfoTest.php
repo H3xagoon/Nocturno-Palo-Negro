@@ -27,10 +27,20 @@ class AccountInfoTest extends TestCase
 
     public function test_this_should_return_true_on_inactive_status(): void
     {
-        $isActive = $this->accountInfo->isActive();
+        $this->accountInfo->account_status = 'Inactiva';
 
-        $this->assertIsBool($isActive);
-        $this->assertEquals(true, $isActive);
+        $isInactive = $this->accountInfo->isInactive();
+
+        $this->assertIsBool($isInactive);
+        $this->assertEquals(true, $isInactive);
+    }
+
+    public function test_this_should_return_false_on_active_status(): void
+    {
+        $status = $this->accountInfo->isInactive();
+
+        $this->assertIsBool($status);
+        $this->assertEquals(false, $status);
     }
 
     public function test_this_can_increment_failed_login_attempts(): void
@@ -49,6 +59,16 @@ class AccountInfoTest extends TestCase
         $this->accountInfo->addFailedLoginAttempt();
 
         $this->assertEquals(3, $this->accountInfo->failed_login_attempts);
+    }
+
+    public function test_this_block_user_account_info(): void
+    {
+        $this->accountInfo->blockAccount();
+        $isActive = $this->accountInfo->isActive();
+        $status = $this->accountInfo->account_status;
+
+        $this->assertEquals(false, $isActive);
+        $this->assertEquals('Inactiva', $status);
     }
 
 }
