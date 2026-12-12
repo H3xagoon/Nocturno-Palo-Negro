@@ -5,6 +5,7 @@ namespace App\Services;
 use App\Models\User;
 use App\Exceptions\AccountLockedException;
 use App\Exceptions\InvalidCredentialsException;
+use App\Models\AccountInfo;
 use Illuminate\Support\Facades\Hash;
 use Symfony\Component\HttpKernel\Exception\HttpException;
 
@@ -17,12 +18,12 @@ class AuthService
         $password = $credentials['password'];
         $accountInfo = $user->accountInfo;
 
-        if(!Hash::check($password, $user->password)){
-            return $this->wrongPassword($user);
+        if ($accountInfo->failed_login_attempts >= 3){
+            return $this->throwLockedAccountException();
         }
 
-        if ($accountInfo->failed_login_attempts == 3){
-            return $this->throwLockedAccountException();
+        if(!Hash::check($password, $user->password)){
+            return $this->wrongPassword($accountInfo);
         }
 
         $accountInfo->failed_login_attempts = 0;
@@ -41,9 +42,10 @@ class AuthService
         return $user;
     }
 
-    public function wrongPassword(User $user)
+    public function wrongPassword(AccountInfo $accountInfo)
     {
-        $user->accountInfo->failed_login_attempts += 1;
+        $accountInfo->addFailedLoginAttempt();
+        $accountInfo->save();
 
         throw new InvalidCredentialsException();
     }
