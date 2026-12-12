@@ -26,7 +26,8 @@ class AuthService
             return $this->wrongPassword($accountInfo);
         }
 
-        $accountInfo->failed_login_attempts = 0;
+        $accountInfo->clearFailedLoginAttempts();
+        $accountInfo->save();
 
         return $user;
 
