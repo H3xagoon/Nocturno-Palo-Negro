@@ -18,7 +18,7 @@ class AuthService
         $password = $credentials['password'];
         $accountInfo = $user->accountInfo;
 
-        if ($accountInfo->failed_login_attempts >= 3){
+        if ($accountInfo->failed_login_attempts >= 3 || $accountInfo->isInactive()){
             return $this->throwLockedAccountException();
         }
 
