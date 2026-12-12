@@ -64,10 +64,10 @@ class AccountInfoTest extends TestCase
     public function test_this_block_user_account_info(): void
     {
         $this->accountInfo->blockAccount();
-        $isActive = $this->accountInfo->isActive();
+        $isInactive = $this->accountInfo->isInactive();
         $status = $this->accountInfo->account_status;
 
-        $this->assertEquals(false, $isActive);
+        $this->assertEquals(true, $isInactive);
         $this->assertEquals('Inactiva', $status);
     }
 
