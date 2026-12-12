@@ -24,21 +24,22 @@ class LoginRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'identity_document' => 'required|numeric|digits_between:7,8|exists:Users',
+            'identity_document' => 'required|numeric|digits_between:7,8|exists:users',
             'password' => 'required|string',
         ];
     }
 
-    #[Override]
     public function messages(): array
     {
         return [
             'identity_document' => [
+                'required' => 'La Cedula Es Obligatoria',
                 'numeric' => 'La Cédula Ingresada No Debe Contener Letras o Simbolos.',
                 'digits_between' => 'Ingrese una Cédula de longitud entre 7 u 8 Dígitos.',
-                'exists' => 'La Cédula ingresada No se Encuentra Registrada en el Sistema.'
+                'exists' => 'Credenciales Invalidas.'
             ],
             'password' => [
+                'La Contraseña es Obligatoria',
                 'string' => 'La Contraseña Ingresada Posee un Formato Incorrecto.',
             ]
         ];
