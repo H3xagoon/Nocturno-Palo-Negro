@@ -38,4 +38,10 @@ class AccountInfo extends Model
         return;
     }
 
+    public function blockAccount(): void
+    {
+        $this->account_status = 'Inactiva';
+        return;
+    }
+
 }
