@@ -44,4 +44,10 @@ class AccountInfo extends Model
         return;
     }
 
+    public function clearFailedLoginAttempts(): void
+    {
+        $this->failed_login_attempts = 0;
+        return;
+    }
+
 }
