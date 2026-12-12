@@ -44,6 +44,10 @@ class AuthService
 
     public function wrongPassword(AccountInfo $accountInfo)
     {
+        if ($accountInfo->failed_login_attempts >= 3){
+            $accountInfo->blockAccount();
+        }
+
         $accountInfo->addFailedLoginAttempt();
         $accountInfo->save();
 
