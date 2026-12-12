@@ -71,4 +71,15 @@ class AccountInfoTest extends TestCase
         $this->assertEquals('Inactiva', $status);
     }
 
+    public function test_this_should_clear_failed_login_attempts(): void
+    {
+        $this->accountInfo->failed_login_attempts = 3;
+        $attempts = $this->accountInfo->failed_login_attempts;
+
+        $this->accountInfo->clearFailedLoginAttempts();
+
+        $this->assertNotEquals($attempts, $this->accountInfo->failed_login_attempts);
+        $this->assertEquals(0, $this->accountInfo->failed_login_attempts);
+    }
+
 }
