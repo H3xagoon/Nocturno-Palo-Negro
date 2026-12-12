@@ -19,13 +19,13 @@ class AccountInfo extends Model
         return $this->belongsTo(User::class);
     }
 
-    public function isActive(): bool
+    public function isInactive(): bool
     {
         if ($this->account_status === 'Activa'){
-            return true;
+            return false;
         }
 
-        return false;
+        return true;
     }
 
     public function addFailedLoginAttempt(): void
